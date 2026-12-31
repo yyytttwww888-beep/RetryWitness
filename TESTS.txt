@@ -1,0 +1,19 @@
+moon 0.1.20261218 (6ec65ea 2026-12-18) MOON_HOME/bin/moon
+moonc v1.0.0-rc3+59b6157b9 (2026-12-22) MOON_HOME/bin/moonc
+moonrun 0.1.20261218 (6ec65ea 2026-12-18) MOON_HOME/bin/moonrun
+Finished. moon: ran 4 tasks, now up to date
+Total tests: 5, passed: 5, failed: 0.
+Finished. moon: ran 3 tasks, now up to date
+Artifacts:
+  local/retrywitness  wasm  PROJECT/_build/wasm/debug/build/retrywitness.wasm
+drift KEY_CHANGED after=unknown lines=1,2
+replay MISSING_KEY after=ok lines=1,2
+reuse KEY_REUSED after=unknown lines=1,2
+rejected NO_RETRY_RISK
+KEY_CHANGED after=unknown lines=1,2
+KEY_REUSED after=unknown lines=1,2
+KEY_REUSED after=unknown lines=1,2
+INVALID line=3
+INVALID empty
+KEY_CHANGED after=ok lines=1,2
+KEY_REUSED after=unknown lines=1,2

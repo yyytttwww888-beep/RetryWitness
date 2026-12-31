@@ -1,0 +1,52 @@
+///|
+fn audit(input : String) -> String {
+  let mut prior : (String, String, Int32)? = None
+  let mut result = "NO_RETRY_RISK"
+  let mut line = 0
+  let mut seen = false
+  for row in input.split("\n") {
+    line += 1
+    if row.trim().is_empty() {
+      continue
+    }
+    let event = @json.parse(row.to_owned()) catch {
+      _ => return "INVALID line=\{line}"
+    }
+    match event {
+      { "status": String(status), "key": String(key), .. } => {
+        if status != "ok" && status != "unknown" && status != "rejected" {
+          return "INVALID line=\{line}"
+        }
+        seen = true
+        match prior {
+          Some((state, old, first)) =>
+            if result == "NO_RETRY_RISK" {
+              let tag = if old == "" || key == "" {
+                "MISSING_KEY"
+              } else if old == key {
+                "KEY_REUSED"
+              } else {
+                "KEY_CHANGED"
+              }
+              result = "\{tag} after=\{state} lines=\{first},\{line}"
+            }
+          None => if status != "rejected" { prior = Some((status, key, line)) }
+        }
+      }
+      _ => return "INVALID line=\{line}"
+    }
+  }
+  if seen {
+    result
+  } else {
+    "INVALID empty"
+  }
+}
+
+///|
+fn main {
+  match @env.args() {
+    [_, input] => println(audit(input))
+    _ => println("Usage: pass one synthetic JSONL string")
+  }
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+try_input() {
+  actual=$(moon run . -- "$1")
+  printf '%s\n' "$actual"
+  test "$actual" = "$2"
+}
+data=$(sed 's/"b"/"a"/' fixtures/drift.jsonl)
+try_input "$data" 'KEY_REUSED after=unknown lines=1,2'
+try_input "$data
+{\"status\":\"ok\",\"key\":\"c\"}" 'KEY_REUSED after=unknown lines=1,2'
+try_input "$data
+{" 'INVALID line=3'
+try_input '' 'INVALID empty'
+try_input '{"status":"ok","key":"a"}
+{"status":"rejected","key":"b"}' 'KEY_CHANGED after=ok lines=1,2'
