@@ -23,3 +23,9 @@ try_input '{"status":"unknown","key":"  "}
 {"status":"ok","key":"  "}' 'MISSING_KEY after=unknown lines=1,2'
 try_input '{"status":"ok","key":" a"}
 {"status":"ok","key":"a"}' 'KEY_CHANGED after=ok lines=1,2'
+test "$(sh sample.sh fixtures/drift.jsonl)" = 'KEY_CHANGED after=unknown lines=1,2'
+for path in fixtures fixtures/nonexistent.jsonl; do
+  code=0
+  sh sample.sh "$path" 2>/dev/null || code=$?
+  test "$code" = 2
+done
