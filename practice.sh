@@ -10,7 +10,7 @@ try_input "$data" 'KEY_REUSED after=unknown lines=1,2'
 try_input "$data
 {\"status\":\"ok\",\"key\":\"c\"}" 'KEY_CHANGED after=unknown lines=1,3'
 try_input "$data
-{" 'INVALID line=3'
+{" 'INVALID line=3 reason=json'
 try_input '' 'INVALID empty'
 try_input '{"status":"ok","key":"a"}
 {"status":"rejected","key":"b"}' 'NO_RETRY_RISK'

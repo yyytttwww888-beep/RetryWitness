@@ -11,7 +11,7 @@ test "wrong type" {
         #|{"status":"ok","key":42}
       ),
     ),
-    content="INVALID line=1",
+    content="INVALID line=1 reason=schema",
   )
 }
 
@@ -23,7 +23,7 @@ test "unknown status" {
         #|{"status":"maybe","key":"x"}
       ),
     ),
-    content="INVALID line=1",
+    content="INVALID line=1 reason=status",
   )
 }
 
@@ -37,7 +37,7 @@ test "invalid suffix wins" {
         #|{
       ),
     ),
-    content="INVALID line=3",
+    content="INVALID line=3 reason=json",
   )
 }
 

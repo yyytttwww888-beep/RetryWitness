@@ -10,12 +10,12 @@ fn audit(input : String) -> String {
       continue
     }
     let event = @json.parse(row.to_owned()) catch {
-      _ => return "INVALID line=\{line}"
+      _ => return "INVALID line=\{line} reason=json"
     }
     match event {
       { "status": String(status), "key": String(key), .. } => {
         if status != "ok" && status != "unknown" && status != "rejected" {
-          return "INVALID line=\{line}"
+          return "INVALID line=\{line} reason=status"
         }
         seen = true
         if status == "rejected" {
@@ -36,7 +36,7 @@ fn audit(input : String) -> String {
           None => prior = Some((status, key, line))
         }
       }
-      _ => return "INVALID line=\{line}"
+      _ => return "INVALID line=\{line} reason=schema"
     }
   }
   if seen {
