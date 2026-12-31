@@ -49,7 +49,16 @@ fn audit(input : String) -> String {
 ///|
 fn main {
   match @env.args() {
-    [_, input] => println(audit(input))
-    _ => println("Usage: pass one synthetic JSONL string")
+    [_, input] => {
+      let report = audit(input)
+      println(report)
+      if report.has_prefix("INVALID") {
+        @env.exit(2)
+      }
+    }
+    _ => {
+      println("Usage: pass one synthetic JSONL string")
+      @env.exit(2)
+    }
   }
 }

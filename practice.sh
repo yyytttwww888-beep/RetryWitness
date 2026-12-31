@@ -1,7 +1,9 @@
 #!/bin/sh
 set -eu
 try_input() {
-  actual=$(moon run . -- "$1")
+  code=0
+  actual=$(moon run . -- "$1") || code=$?
+  case "$2" in INVALID*) test "$code" = 2 ;; *) test "$code" = 0 ;; esac
   printf '%s\n' "$actual"
   test "$actual" = "$2"
 }
