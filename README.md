@@ -33,7 +33,7 @@ sh practice.sh
 {"status":"ok","key":"b"}
 ~~~
 
-status 取 ok（已确认）、unknown（是否写入未知）或 rejected（确定未执行）。key 是幂等键，空串表示未提供，省略字段则格式错误。键区分大小写，不去除前后空格。
+status 取 ok（已确认）、unknown（是否写入未知）或 rejected（确定未执行）。key 是幂等键，空串或纯空白表示未提供，省略字段则格式错误。键区分大小写，不去除前后空格。
 
 ## 自己动手
 先读 fixtures/drift.jsonl，预测把第二个键改成 a 后的结果。运行下列命令，只改变传入的文本，保留文件原样。

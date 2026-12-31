@@ -17,3 +17,7 @@ try_input '{"status":"ok","key":"a"}
 try_input '{"status":"ok","key":"a"}
 {"status":"rejected","key":"b"}
 {"status":"unknown","key":"c"}' 'KEY_CHANGED after=ok lines=1,3'
+try_input '{"status":"unknown","key":"  "}
+{"status":"ok","key":"  "}' 'MISSING_KEY after=unknown lines=1,2'
+try_input '{"status":"ok","key":" a"}
+{"status":"ok","key":"a"}' 'KEY_CHANGED after=ok lines=1,2'

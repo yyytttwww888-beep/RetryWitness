@@ -3,7 +3,7 @@
 main 用 core/env 取参数。默认 Wasm 下匹配程序名和一个输入，否则打印 Usage。audit 是纯文本函数，core/json 解析每个非空行，模式匹配校验对象和字段类型。
 
 1. seen 记录是否读到合法对象。prior 为空时跳过所有明确拒绝，遇到首个 ok 或 unknown 就保存状态、键和物理行号。
-2. prior 已存在时，下一条非拒绝记录就是比较对象。任一键为空输出 MISSING_KEY，否则相等输出 KEY_REUSED，不同输出 KEY_CHANGED。after 指前一次状态，lines 是两条证据行号。
+2. prior 已存在时，下一条非拒绝记录就是比较对象。任一键为空或纯空白输出 MISSING_KEY，否则相等输出 KEY_REUSED，不同输出 KEY_CHANGED。after 指前一次状态，lines 是两条证据行号。
 3. 始终以首个非拒绝事件为锚。复用时更新最近一次复用行号，首次换键或缺键后锁定风险证据。后续合法记录不再影响标签，任何格式错误立即返回 INVALID line=N。无有效行且无解析错误时返回 INVALID empty。有效但未形成比较对时返回 NO_RETRY_RISK。
 
 | 样本 | 首条 → 次条 | 解释 |
