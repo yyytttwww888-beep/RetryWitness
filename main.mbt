@@ -18,6 +18,9 @@ fn audit(input : String) -> String {
           return "INVALID line=\{line}"
         }
         seen = true
+        if status == "rejected" {
+          continue
+        }
         match prior {
           Some((state, old, first)) =>
             if result == "NO_RETRY_RISK" {
@@ -30,7 +33,7 @@ fn audit(input : String) -> String {
               }
               result = "\{tag} after=\{state} lines=\{first},\{line}"
             }
-          None => if status != "rejected" { prior = Some((status, key, line)) }
+          None => prior = Some((status, key, line))
         }
       }
       _ => return "INVALID line=\{line}"

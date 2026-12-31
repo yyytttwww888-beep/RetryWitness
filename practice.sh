@@ -13,4 +13,7 @@ try_input "$data
 {" 'INVALID line=3'
 try_input '' 'INVALID empty'
 try_input '{"status":"ok","key":"a"}
-{"status":"rejected","key":"b"}' 'KEY_CHANGED after=ok lines=1,2'
+{"status":"rejected","key":"b"}' 'NO_RETRY_RISK'
+try_input '{"status":"ok","key":"a"}
+{"status":"rejected","key":"b"}
+{"status":"unknown","key":"c"}' 'KEY_CHANGED after=ok lines=1,3'
