@@ -23,7 +23,7 @@ fn audit(input : String) -> String {
         }
         match prior {
           Some((state, old, first)) =>
-            if result == "NO_RETRY_RISK" {
+            if result == "NO_RETRY_RISK" || result.has_prefix("KEY_REUSED") {
               let tag = if old == "" || key == "" {
                 "MISSING_KEY"
               } else if old == key {

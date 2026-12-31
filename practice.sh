@@ -8,7 +8,7 @@ try_input() {
 data=$(sed 's/"b"/"a"/' fixtures/drift.jsonl)
 try_input "$data" 'KEY_REUSED after=unknown lines=1,2'
 try_input "$data
-{\"status\":\"ok\",\"key\":\"c\"}" 'KEY_REUSED after=unknown lines=1,2'
+{\"status\":\"ok\",\"key\":\"c\"}" 'KEY_CHANGED after=unknown lines=1,3'
 try_input "$data
 {" 'INVALID line=3'
 try_input '' 'INVALID empty'
